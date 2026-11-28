@@ -23,7 +23,7 @@ Item {
   readonly property bool mediaOsd: iconKey.indexOf("media") === 0 || iconKey.indexOf("player") === 0
 
   // edge: настройки из ~/.config/omarchy/osd.json (Customizer → Окна → OSD):
-  //   osdStyle edge|dotmatrix|space|stock, osdSide right|left, osdAlign center|top|bottom, osdSize compact|normal|large,
+  //   osdStyle edge|dotmatrix|space|crt|modern|quest|stock, osdSide right|left, osdAlign center|top|bottom, osdSize compact|normal|large,
   //   osdShowValue, osdTimeout (мс, -1 — как в стоке), osdFollowBar, osdAttach auto|attached|floating,
   //   osdBackground / osdAlpha / osdRadius — когда не следуем бару.
   // В стиле edge OSD со шкалой выезжает из края экрана (EdgeOsd.qml), остальные — стоковая карточка.
@@ -38,9 +38,11 @@ Item {
   readonly property bool crtOsd: edgeStyle === "crt"
   // modern: скруглённая плашка райса Modern внизу по центру (ModernOsd.qml)
   readonly property bool modernOsd: edgeStyle === "modern"
+  // quest: окно-диалог райса Quest внизу по центру (QuestOsd.qml)
+  readonly property bool questOsd: edgeStyle === "quest"
   // vitreus: капля-ящик из правой кромки рамки с плашкой Vitreus (VitreusOsd.qml) — для всех OSD
   readonly property bool vitreusOsd: edgeStyle === "vitreus"
-  readonly property bool useEdge: (edgeStyle === "edge" || dotmatrixOsd) && hasProgress && !mediaOsd && !spaceOsd && !crtOsd && !modernOsd && !vitreusOsd
+  readonly property bool useEdge: (edgeStyle === "edge" || dotmatrixOsd) && hasProgress && !mediaOsd && !spaceOsd && !crtOsd && !modernOsd && !questOsd && !vitreusOsd
   FileView {
     path: root.home + "/.config/omarchy/osd.json"
     watchChanges: true
@@ -82,6 +84,11 @@ Item {
   ModernOsd {
     osd: root
     shown: root.opened && root.modernOsd
+  }
+
+  QuestOsd {
+    osd: root
+    shown: root.opened && root.questOsd
   }
 
   VitreusOsd {
@@ -202,7 +209,7 @@ Item {
 
   PanelWindow {
     id: panel
-    visible: root.opened && !root.useEdge && !root.spaceOsd && !root.crtOsd && !root.modernOsd && !root.vitreusOsd  // edge: шкалы показывает EdgeOsd, space — SpaceOsd, crt — CrtOsd
+    visible: root.opened && !root.useEdge && !root.spaceOsd && !root.crtOsd && !root.modernOsd && !root.questOsd && !root.vitreusOsd  // edge: шкалы показывает EdgeOsd, space — SpaceOsd, crt — CrtOsd
     anchors { top: true; bottom: true; left: true; right: true }
     color: "transparent"
     WlrLayershell.namespace: "omarchy-osd"
