@@ -2,8 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
-// mono: OSD райса Mono (по мотивам agridyne/dotfiles-dt, своё) — остров его панелей (тёмная плитка, стальные полосы
-// 3 px сверху и снизу) внизу по центру, над нижней панелью Mono: строка HUD «AUDIO_OUT : [|||||||.......]  50%»,
+// mono: OSD райса Mono (по мотивам agridyne/dotfiles-dt, своё) — карточка его Control Station (тёмная #1e1e20, рамка #38383a,
+// углы 8) внизу по центру, над нижней панелью Mono: строка HUD «AUDIO_OUT : [|||||||.......]  50%»,
 // у сообщений без шкалы — «> СООБЩЕНИЕ». JetBrains Mono, только серый. Значения — от стокового OSD. Клики не перехватывает.
 PanelWindow {
   id: mo
@@ -36,11 +36,9 @@ PanelWindow {
     opacity: mo.k
     width: line.implicitWidth + 40
     height: 46
-    Rectangle { width: parent.width; height: 3; color: "#1f4163" }
-    Rectangle { y: parent.height - 3; width: parent.width; height: 3; color: "#1f4163" }
     Rectangle {
-      y: 4; width: parent.width; height: parent.height - 8; radius: 4
-      color: Qt.rgba(0.118, 0.118, 0.125, 0.95); border.width: 1; border.color: Qt.rgba(1, 1, 1, 0.1)
+      anchors.fill: parent; radius: 8
+      color: Qt.rgba(0.118, 0.118, 0.125, 0.97); border.width: 1; border.color: "#38383a"
     }
     Text {
       id: line
