@@ -23,7 +23,7 @@ Item {
   readonly property bool mediaOsd: iconKey.indexOf("media") === 0 || iconKey.indexOf("player") === 0
 
   // edge: настройки из ~/.config/omarchy/osd.json (Customizer → Окна → OSD):
-  //   osdStyle edge|dotmatrix|space|crt|modern|quest|room|handheld|fantasy|angelos|mono|stock, osdSide right|left, osdAlign center|top|bottom, osdSize compact|normal|large,
+  //   osdStyle edge|dotmatrix|space|crt|modern|quest|room|handheld|fantasy|angelos|mono|bruteon|stock, osdSide right|left, osdAlign center|top|bottom, osdSize compact|normal|large,
   //   osdShowValue, osdTimeout (мс, -1 — как в стоке), osdFollowBar, osdAttach auto|attached|floating,
   //   osdBackground / osdAlpha / osdRadius — когда не следуем бару.
   // В стиле edge OSD со шкалой выезжает из края экрана (EdgeOsd.qml), остальные — стоковая карточка.
@@ -48,6 +48,9 @@ Item {
   readonly property bool fxOsd: edgeStyle === "fantasy"
   // angelos: карточка OSD angelOS внизу по центру (AngOsd.qml — его разметка из omarchy-rices/angelos)
   readonly property bool angOsd: edgeStyle === "angelos"
+  // bruteon: шкалы (громкость, яркость) показывает его «динамический остров» в его баре (оболочка Bruteon, хост
+  // kamradsmeshnyavy.widgets) — здесь их нет; остальное — стоковой карточкой
+  readonly property bool bruteonOsd: edgeStyle === "bruteon"
   // mono: остров райса Mono со строкой HUD внизу по центру (MonoOsd.qml)
   readonly property bool monoOsd: edgeStyle === "mono"
   // vitreus: капля-ящик из правой кромки рамки с плашкой Vitreus (VitreusOsd.qml) — для всех OSD
@@ -174,6 +177,12 @@ Item {
     maxValue = next.maxValue
     hasProgress = next.hasProgress
     value = next.value
+    if (bruteonOsd && hasProgress && !mediaOsd) {
+      // его остров ловит громкость сам (Pipewire), а яркость — по IPC, как у него в привязках клавиш (sysfs молчит)
+      if (iconKey.indexOf("bright") !== -1)
+        Quickshell.execDetached(["quickshell", "-p", "/usr/share/omarchy/shell", "ipc", "call", "bruteon-osd", "brightness"])
+      return
+    }
     message = next.message
     icon = next.icon
     duration = next.duration
