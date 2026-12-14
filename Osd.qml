@@ -53,9 +53,11 @@ Item {
   readonly property bool bruteonOsd: edgeStyle === "bruteon"
   // mono: остров райса Mono со строкой HUD внизу по центру (MonoOsd.qml)
   readonly property bool monoOsd: edgeStyle === "mono"
+  // wired: карточка райса Wired со шкалой блоками внизу по центру (WiredOsd.qml)
+  readonly property bool wiredOsd: edgeStyle === "wired"
   // vitreus: капля-ящик из правой кромки рамки с плашкой Vitreus (VitreusOsd.qml) — для всех OSD
   readonly property bool vitreusOsd: edgeStyle === "vitreus"
-  readonly property bool useEdge: (edgeStyle === "edge" || dotmatrixOsd) && hasProgress && !mediaOsd && !spaceOsd && !crtOsd && !modernOsd && !questOsd && !roomOsd && !hhOsd && !fxOsd && !angOsd && !monoOsd && !vitreusOsd
+  readonly property bool useEdge: (edgeStyle === "edge" || dotmatrixOsd) && hasProgress && !mediaOsd && !spaceOsd && !crtOsd && !modernOsd && !questOsd && !roomOsd && !hhOsd && !fxOsd && !angOsd && !monoOsd && !wiredOsd && !vitreusOsd
   FileView {
     path: root.home + "/.config/omarchy/osd.json"
     watchChanges: true
@@ -127,6 +129,11 @@ Item {
   MonoOsd {
     osd: root
     shown: root.opened && root.monoOsd
+  }
+
+  WiredOsd {
+    osd: root
+    shown: root.opened && root.wiredOsd
   }
 
   VitreusOsd {
@@ -253,7 +260,7 @@ Item {
 
   PanelWindow {
     id: panel
-    visible: root.opened && !root.useEdge && !root.spaceOsd && !root.crtOsd && !root.modernOsd && !root.questOsd && !root.roomOsd && !root.hhOsd && !root.fxOsd && !root.angOsd && !root.monoOsd && !root.vitreusOsd  // edge: шкалы показывает EdgeOsd, space — SpaceOsd, crt — CrtOsd
+    visible: root.opened && !root.useEdge && !root.spaceOsd && !root.crtOsd && !root.modernOsd && !root.questOsd && !root.roomOsd && !root.hhOsd && !root.fxOsd && !root.angOsd && !root.monoOsd && !root.wiredOsd && !root.vitreusOsd  // edge: шкалы показывает EdgeOsd, space — SpaceOsd, crt — CrtOsd
     anchors { top: true; bottom: true; left: true; right: true }
     color: "transparent"
     WlrLayershell.namespace: "omarchy-osd"
