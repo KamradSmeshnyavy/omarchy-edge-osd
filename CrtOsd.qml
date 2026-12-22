@@ -28,7 +28,7 @@ PanelWindow {
     onFileChanged: reload()
     onLoaded: { try { var u = JSON.parse(text()).ui || {}; so.uiFont = String(u.font || ""); so.uiSize = Number(u.size) || 0 } catch (e) {} }
   }
-  readonly property string term: uiFont !== "" ? uiFont : Qt.fontFamilies().indexOf("Terminess Nerd Font Mono") !== -1 ? "Terminess Nerd Font Mono" : "monospace"
+  readonly property string term: uiFont !== "" ? uiFont : ["DotMatrix Term", "Terminess Nerd Font Mono"].find(f => Qt.fontFamilies().indexOf(f) !== -1) || "monospace"
 
   readonly property real full: osd.hasProgress ? 300 : Math.min(440, Math.max(220, 80 + label.implicitWidth))
   readonly property bool muted: /mute|off/.test(osd.iconKey)
