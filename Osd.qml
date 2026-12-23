@@ -185,6 +185,12 @@ Item {
 
   function show(iconName, rawMessage, rawValue, rawMax, rawProgressText, rawDuration) {
     var next = OsdModel.stateForShow(iconName, rawMessage, rawValue, rawMax, rawProgressText, rawDuration)
+    // caelestia: ползунки и тосты рисует его оболочка (CaeTakes.qml); тик громкости — наш, как обычно
+    if (caeTakes.takes(next)) {
+      opened = false
+      if (String(next.iconKey).indexOf("volume") === 0) Quickshell.execDetached([root.home + "/.local/bin/omarchy-sound", "audio-volume-change"])
+      return
+    }
     // Update before opening so a fresh OSD starts at its new value; only
     // subsequent updates while it remains open animate the progress bar.
     iconKey = next.iconKey
@@ -219,7 +225,8 @@ Item {
     } catch (e) {}
   }
 
-  function close() { opened = false }
+  CaeTakes { id: caeTakes }
+  function close() { opened = false; caeTakes.closed() }
 
   Timer {
     id: hideTimer
