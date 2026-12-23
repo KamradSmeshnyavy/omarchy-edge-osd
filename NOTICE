@@ -15,3 +15,5 @@ Third-party attributions for kamradsmeshnyavy.osd:
   theme of elifouts/Dotfiles (GPL-3.0).
 - Retro CRT OSD (`CrtOsd.qml`, `osdStyle: "crt"`): own code, design after the OSD of the Retro style of
   elifouts/Dotfiles (same source and licence) and the tube switch-on of its `Retro/common/Tube.qml`.
+- Caelestia rice (`CaeTakes.qml`): own code; the hand-over protocol (claim file, forwarded payload) follows
+  omacale (https://github.com/AyushKr2003/omacale), GPL-3.0. The sliders and toasts are drawn by the rice, not here.

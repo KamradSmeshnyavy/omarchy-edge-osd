@@ -8,6 +8,8 @@ OSD [Omarchy](https://omarchy.org) (клон стокового `omarchy.osd`): 
 углами; иначе — плавающая карточка с отступом и тенью. Сообщения и медиа-OSD остаются стоковой карточкой.
 Клики OSD не перехватывает.
 
+**Райс Caelestia:** пока работает его бар, громкость и яркость — ползунки Caelestia из рамки экрана, остальное — его тосты; плагин только передаёт событие.
+
 ![Громкость и яркость в стилях Стекло, Бумага и DOT-MATRIX](screenshots/styles.webp)
 
 <!-- Demo video: repo-videos/omarchy-edge-osd.mp4 — drag it here when editing this file on GitHub -->

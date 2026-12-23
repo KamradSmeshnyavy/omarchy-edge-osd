@@ -9,6 +9,8 @@ glued to the edge — for example the `frame` skin of
 concave corners; otherwise it is a floating card with a gap and a shadow. Messages and media OSDs keep the
 stock card. `osdStyle: "modern"` (the Modern rice, after his OsdShared with the Modern theme) is a rounded glass plate at the bottom centre: accent icon, a 4 px accent bar with a round knob, the value on the right. `osdStyle: "crt"` (the Retro CRT rice, same source) is a 300 px plate at the bottom centre with a scale of cells that switches on like a tube. `osdStyle: "space"` (the Space rice, design after [elifouts/Dotfiles](https://github.com/elifouts/Dotfiles)) is a square HUD plate at the bottom centre that grows out of a 52 px dot: accent icon, a thin bar with a square knob, an uppercase readout. The OSD never takes clicks.
 
+**Caelestia rice:** while its bar is running, volume and brightness are Caelestia's sliders from the screen frame and everything else is its toasts; this plugin only passes the event on.
+
 ![Volume and brightness in Glass, Paper and DOT-MATRIX](screenshots/styles.webp)
 
 <!-- Demo video: repo-videos/omarchy-edge-osd.mp4 — drag it here when editing this file on GitHub -->
